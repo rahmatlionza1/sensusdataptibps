@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+</head>
+<body>
+
+<?php
+include('../koneksi.php');
+include('../layout/header1.php');
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+if (isset($_GET['id']) && !empty($_GET['id'])) {
+    $id = mysqli_real_escape_string($koneksi, $_GET['id']); 
+
+    $query = "SELECT * FROM printer WHERE id = '$id'";
+    $result = mysqli_query($koneksi, $query);
+
+    if ($result && mysqli_num_rows($result) > 0) {
+        $t = mysqli_fetch_assoc($result);
+    } else {
+        echo "<p>Data tidak ditemukan.</p>";
+        exit;
+    }
+} else {
+    echo "<p>ID tidak ditemukan.</p>";
+    exit;
+}
+?>
+
+<div class="container">
+    <div class="col-md-10 col-md-offset-1">
+        <center><h2>DETAIL INFORMASI PERANGKAT PRINTER</h2></center>
+        <a href="javascript:void(0);" onclick="printPage()"></a>
+        <br/>
+        <br/>
+        <table class="table">
+            <tr>
+                <th width="20%">Nama Penanggung Jawab</th>
+                <th>:</th>
+                <td><?php echo htmlspecialchars($t['nama_pj']); ?></td>
+            </tr>
+            <tr>
+                <th>Jabatan</th>
+                <th>:</th>
+                <td><?php echo htmlspecialchars($t['jabatan']); ?></td>
+            </tr>
+            <tr>
+                <th>Merk</th>
+                <th>:</th>
+                <td><?php echo htmlspecialchars($t['merk']); ?></td>
+            </tr>
+            <tr>
+                <th>Serial Number</th>
+                <th>:</th>
+                <td><?php echo htmlspecialchars($t['serial_number']); ?></td>
+            </tr>
+            <tr>
+                <th>Tipe</th>
+                <th>:</th>
+                <td><?php echo htmlspecialchars($t['tipe']); ?></td>
+            </tr>
+            <tr>
+                <th>Keterangan</th>
+                <th>:</th>
+                <td><?php echo htmlspecialchars($t['keterangan']); ?></td>
+            </tr>
+            <tr>
+                <th>Kondisi</th>
+                <th>:</th>
+                <td><?php echo htmlspecialchars($t['kondisi']); ?></td>
+            </tr>
+            <tr>
+                <th>NUP</th>
+                <th>:</th>
+                <td><?php echo htmlspecialchars($t['nup']); ?></td>
+            </tr>
+            <tr>
+                <th>Foto Spesifikasi</th>
+                <th>:</th>
+                <td>
+                    <img src="foto/<?php echo htmlspecialchars($t['foto']); ?>" style="width: 200px;">
+                </td>
+            </tr>
+        </table>
+        <br/>
+    </div>
+</div>
+<script type="text/javascript">
+    window.print();
+</script>
+</body>
+</html>
